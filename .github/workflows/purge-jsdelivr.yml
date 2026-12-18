@@ -1,0 +1,34 @@
+name: Refresh jsDelivr cache
+on:
+  push:
+    paths:
+      - 'update/latest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Purge and verify
+        run: |
+          set -u
+          want=$(python3 -c 'import json; print(json.load(open("update/latest.json"))["version"])')
+          echo "expected=$want"
+          for i in $(seq 1 20); do
+            echo "attempt $i"
+            curl -sS --max-time 60 "https://purge.jsdelivr.net/gh/shuyunyi/ShuToolBox-Update@main/update/latest.json" || true
+            sleep 15
+            served=$(curl -sS --max-time 60 "https://cdn.jsdelivr.net/gh/shuyunyi/ShuToolBox-Update@main/update/latest.json" || true)
+            echo "$served" | head -c 160; echo
+            sv=$(printf '%s' "$served" | python3 -c 'import sys,json
+try:
+ print(json.load(sys.stdin).get("version",""))
+except Exception:
+ print("")')
+            if [ "$sv" = "$want" ]; then echo "fresh=$sv"; exit 0; fi
+            sleep 30
+          done
+          echo "still stale"; exit 1
