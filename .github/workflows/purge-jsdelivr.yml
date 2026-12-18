@@ -23,11 +23,7 @@ jobs:
             sleep 15
             served=$(curl -sS --max-time 60 "https://cdn.jsdelivr.net/gh/shuyunyi/ShuToolBox-Update@main/update/latest.json" || true)
             echo "$served" | head -c 160; echo
-            sv=$(printf '%s' "$served" | python3 -c 'import sys,json
-try:
- print(json.load(sys.stdin).get("version",""))
-except Exception:
- print("")')
+            sv=$(printf '%s' "$served" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("version",""))' 2>/dev/null)
             if [ "$sv" = "$want" ]; then echo "fresh=$sv"; exit 0; fi
             sleep 30
           done
