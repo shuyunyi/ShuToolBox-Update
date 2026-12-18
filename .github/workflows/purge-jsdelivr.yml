@@ -4,27 +4,36 @@ on:
     paths:
       - 'update/latest.json'
   workflow_dispatch:
+    inputs:
+      wait_seconds:
+        description: 'Seconds to wait before purging'
+        required: false
+        default: '0'
 permissions:
   contents: read
 jobs:
   purge:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Purge and verify
+        env:
+          WAIT_SECONDS: ${{ inputs.wait_seconds || '180' }}
         run: |
           set -u
+          wait_seconds="${WAIT_SECONDS:-0}"
+          if [ "$wait_seconds" -gt 0 ]; then sleep "$wait_seconds"; fi
           want=$(python3 -c 'import json; print(json.load(open("update/latest.json"))["version"])')
           echo "expected=$want"
-          for i in $(seq 1 20); do
+          for i in $(seq 1 25); do
             echo "attempt $i"
             curl -sS --max-time 60 "https://purge.jsdelivr.net/gh/shuyunyi/ShuToolBox-Update@main/update/latest.json" || true
-            sleep 15
+            sleep 20
             served=$(curl -sS --max-time 60 "https://cdn.jsdelivr.net/gh/shuyunyi/ShuToolBox-Update@main/update/latest.json" || true)
             echo "$served" | head -c 160; echo
             sv=$(printf '%s' "$served" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("version",""))' 2>/dev/null)
             if [ "$sv" = "$want" ]; then echo "fresh=$sv"; exit 0; fi
-            sleep 30
+            sleep 40
           done
           echo "still stale"; exit 1
