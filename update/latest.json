@@ -1,22 +1,20 @@
 {
-  "version": "1.4.0",
-  "date": "2026-12-18",
+  "version": "2.0.0",
+  "date": "2026-12-22",
   "notes": [
-    "新增“检查更新”功能：用户可在“检查更新”内选择GitHub和夸克网盘两个渠道下载最新版本；",
-    "新增“显卡伪装”功能：用户可修改显卡型号以便在三角洲获得更好的游戏体验（暂时不推荐AMD用户使用）；"
+    "底层框架全部用Rust+Tauri2重写：\n   ShuToolBox进入后台自动销毁webview2进程，显示主界面后重新拉起；",
+    "对“核心调度”板块进行优化：\n   1.新增EcoQos为intel进行专项调整；\n   2.新增优先级架构；\n   3.新增软硬核心集合；\n   4.扩展调度API参数；",
+    "对“帧率监控”进行了bug修复：\n   新增内置PawnIO驱动已解决部分用户无法读取传感器温度、功耗等参数的问题；",
+    "“垃圾清理”重做：\n   1.参考winapp2.ini，将规则库扩展至100条；\n   2.移除注册表清理，降低风险；",
+    "对“系统设置”模块做出调整并新增“精简系统”板块：\n   1.修改并新增“系统设置”的优化项，针对笔记本用户做出专项调整；\n   2.“精简系统”板块针对原版Windows系统进行精简，内置196条精简项，参考社区内置三个档位的预设；",
+    "由于底层经过重写，部分用户用新版本覆盖旧版本时可能会导致配置丢失，重新设置一遍即可。"
   ],
   "downloads": {
     "locked": {
-      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v1.4.0/ShuToolBox.exe",
-      "sha256": "88882AFFDC2EB0CA8C97BF100913F442DAA40E1B94E4CF79222FC865BB813674",
-      "size": 193109159,
-      "mirrors": [
-        {
-          "name": "夸克网盘",
-          "url": "https://pan.quark.cn/s/7542c5e66eed",
-          "code": "CwFK"
-        }
-      ]
+      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.0.0/ShuToolBox.exe",
+      "sha256": "64D47676B6775A35DA722201E5D55DBCFBEF57265AA40FF9AE4C1633B470209F",
+      "size": 36981622,
+      "mirrors": []
     }
   }
 }
