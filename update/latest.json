@@ -14,7 +14,13 @@
       "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.0.0/ShuToolBox.exe",
       "sha256": "64D47676B6775A35DA722201E5D55DBCFBEF57265AA40FF9AE4C1633B470209F",
       "size": 36981622,
-      "mirrors": []
+      "mirrors": [
+        {
+          "name": "夸克网盘",
+          "url": "https://pan.quark.cn/s/7542c5e66eed",
+          "code": "CwFK"
+        }
+      ]
     }
   }
 }
