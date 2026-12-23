@@ -1,19 +1,14 @@
 {
-  "version": "2.0.0",
-  "date": "2026-12-22",
+  "version": "2.0.1",
+  "date": "2026-12-23",
   "notes": [
-    "底层框架全部用Rust+Tauri2重写：\n   ShuToolBox进入后台自动销毁webview2进程，显示主界面后重新拉起；",
-    "对“核心调度”板块进行优化：\n   1.新增EcoQos为intel进行专项调整；\n   2.新增优先级架构；\n   3.新增软硬核心集合；\n   4.扩展调度API参数；",
-    "对“帧率监控”进行了bug修复：\n   新增内置PawnIO驱动已解决部分用户无法读取传感器温度、功耗等参数的问题；",
-    "“垃圾清理”重做：\n   1.参考winapp2.ini，将规则库扩展至100条；\n   2.移除注册表清理，降低风险；",
-    "对“系统设置”模块做出调整并新增“精简系统”板块：\n   1.修改并新增“系统设置”的优化项，针对笔记本用户做出专项调整；\n   2.“精简系统”板块针对原版Windows系统进行精简，内置196条精简项，参考社区内置三个档位的预设；",
-    "由于底层经过重写，部分用户用新版本覆盖旧版本时可能会导致配置丢失，重新设置一遍即可。"
+    "· 部分模块转免：\n  “帧率监控”、“服务项”、“启动项”等模块都取消上锁。"
   ],
   "downloads": {
     "locked": {
-      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.0.0/ShuToolBox.exe",
-      "sha256": "4960940D80A77E08562DE8622E70B16878A5F678BAE1754E16BE83A50FE87E42",
-      "size": 36985691,
+      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.0.1/ShuToolBox.exe",
+      "sha256": "A51D14594484D08618EEF64F0F1ACFDD66E87A4693E28CDFD75F975AA253EA5E",
+      "size": 36985065,
       "mirrors": [
         {
           "name": "夸克网盘",
