@@ -1,14 +1,15 @@
 {
-  "version": "2.0.1",
-  "date": "2026-12-23",
+  "version": "2.0.2",
+  "date": "2026-12-26",
   "notes": [
-    "· 部分模块转免：\n  “帧率监控”、“服务项”、“启动项”等模块都取消上锁。"
+    "· 修复了“启动项”启用状态显示异常的bug",
+    "· 更换了”望舒 Intel电源计划“预设的计划：\n   更适合绝大部分intel用户的电源计划。"
   ],
   "downloads": {
     "locked": {
-      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.0.1/ShuToolBox.exe",
-      "sha256": "A51D14594484D08618EEF64F0F1ACFDD66E87A4693E28CDFD75F975AA253EA5E",
-      "size": 36985065,
+      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.0.2/ShuToolBox.exe",
+      "sha256": "A5A1B69058CBFC64145FEBB897A36E149F3D5BE848C59D3BECEEADA6070F664D",
+      "size": 36981786,
       "mirrors": [
         {
           "name": "夸克网盘",
