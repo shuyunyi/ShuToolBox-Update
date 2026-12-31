@@ -1,14 +1,14 @@
 {
-  "version": "2.1.0",
-  "date": "2026-12-29",
+  "version": "2.2.0",
+  "date": "2026-12-31",
   "notes": [
-    "· 重做画面滤镜：\n    1.采用显示器级影调，内置6个预设。\n    2.没有显卡性能开销，对帧率0影响，无画面撕裂、拖影等不良影响。"
+    "· 对UI进行了优化\n· 新增“软件卸载”模块：\n  1.卸载顽固软件，扫描残留进隔离区清理；\n  2.隔离区内容支持还原。"
   ],
   "downloads": {
     "locked": {
-      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.1.0/ShuToolBox.exe",
-      "sha256": "48D4C18ACABE1273E756BDFE84273520B4E6F410E350615EF4C045D1F5BEA939",
-      "size": 35064243,
+      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.2.0/ShuToolBox.exe",
+      "sha256": "D641E5C4F2B20ED2983986209671D6BCC712C047B5AAEEA3CBAA4B149D98E90B",
+      "size": 35278996,
       "mirrors": [
         {
           "name": "夸克网盘",
