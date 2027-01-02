@@ -1,14 +1,14 @@
 {
-  "version": "2.2.0",
-  "date": "2026-12-31",
+  "version": "2.2.1",
+  "date": "2027-01-02",
   "notes": [
-    "· 对UI进行了优化\n· 新增“软件卸载”模块：\n  1.卸载顽固软件，扫描残留进隔离区清理；\n  2.隔离区内容支持还原。"
+    " · 修复了“启动项”模块显示异常的bug：\n   修复了模块将有效的项目误判为无效项的bug。"
   ],
   "downloads": {
     "locked": {
-      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.2.0/ShuToolBox.exe",
-      "sha256": "D641E5C4F2B20ED2983986209671D6BCC712C047B5AAEEA3CBAA4B149D98E90B",
-      "size": 35278996,
+      "url": "https://github.com/shuyunyi/ShuToolBox-Update/releases/download/v2.2.1/ShuToolBox.exe",
+      "sha256": "0AA92934C1907BA731ACDCEC458292A765CB6BE87C65F32A8073E84CE2B2FAFF",
+      "size": 35292756,
       "mirrors": [
         {
           "name": "夸克网盘",
